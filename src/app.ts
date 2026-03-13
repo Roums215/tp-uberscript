@@ -1,4 +1,4 @@
-import { fetchMeals, Meal, Order } from "./meals.js"
+import { Meal, Order, fetchMeals, MealDraft, MealPreview, MealMap } from "./meals.js"
 import { User, TropPauvreErreur } from "./user.js"
 
 const testMeal: Meal = {id: 1, name: "Pizza", calories: 800, price: 10}
@@ -15,8 +15,13 @@ async function testFetch() {
 
 testFetch()
 
+const draft: MealDraft = { name: "Wrap", price: 9 }
+const preview: MealPreview = { id: 1, name: "Burger", price: 10 }
+const mealMap: MealMap = { "1": { id: 1, name: "Burger", calories: 720, price: 10 } }
 
-
+console.log("✅ MealDraft :", draft)
+console.log("✅ MealPreview :", preview)
+console.log("✅ MealMap :", mealMap)
 
 const user = new User(1, "Bob", 30)
 console.log('user créé avec succés : ', user)

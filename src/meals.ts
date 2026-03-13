@@ -11,6 +11,12 @@ export type Order = {
   total: number
 }
 
+export type MealDraft = Partial<Meal>
+
+export type MealPreview = Omit<Meal, 'calories'>
+
+export type MealMap = Record<string, Meal>
+
 
 
 export async function fetchMeals(): Promise<Meal[]> {
@@ -21,10 +27,12 @@ export async function fetchMeals(): Promise<Meal[]> {
       throw new Error('ERROR HTTP : ${response.status}')
     }
 
+
     const data: Meal[] = await response.json()
     return data
 
   } catch (error) {
+
     console.error("ERROR lors du chargement des repas")
     return []
   }
