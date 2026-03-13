@@ -25,7 +25,9 @@ export class User {
         this.id = id
         this.name = name
         this.wallet = wallet
-        this.orders = []
+        
+        this.orders = this.loadOrders()
+        console.log("Orders chargées : ", this.orders)
     }
 
 
@@ -44,5 +46,19 @@ export class User {
             total: meal.price
         }
         this.orders.push(order)
+
+
+        this.saveOrders()
+        console.log("sauvegarde commande localStorage")
     }
+
+        private saveOrders(): void {
+            localStorage.setItem(`orders_user_${this.id}`, JSON.stringify(this.orders))
+
+        }
+
+        private loadOrders(): Order[] {
+            const data = localStorage.getItem(`orders_user_${this.id}`)
+            return data ? (JSON.parse(data) as Order[]) : []
+        }
 }
