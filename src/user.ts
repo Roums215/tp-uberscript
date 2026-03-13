@@ -52,10 +52,24 @@ export class User {
         console.log("sauvegarde commande localStorage")
     }
 
-        private saveOrders(): void {
-            localStorage.setItem(`orders_user_${this.id}`, JSON.stringify(this.orders))
+    deleteOrder(orderId: number): void {
+        this.orders = this.orders.filter(order => order.id !== orderId)
 
-        }
+        this.saveOrders()
+        console.log("commande supprimer")
+    }
+
+
+    getTotalSpent(): number {
+        
+        return this.orders.reduce((sum, order) => sum + order.total, 0)
+    }
+    
+
+    private saveOrders(): void {
+        localStorage.setItem(`orders_user_${this.id}`, JSON.stringify(this.orders))
+
+    }
 
         private loadOrders(): Order[] {
             const data = localStorage.getItem(`orders_user_${this.id}`)
