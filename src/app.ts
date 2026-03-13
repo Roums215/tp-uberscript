@@ -1,4 +1,5 @@
 import { fetchMeals, Meal, Order } from "./meals.js"
+import { User, TropPauvreErreur } from "./user.js"
 
 const testMeal: Meal = {id: 1, name: "Pizza", calories: 800, price: 10}
 const testOrder: Order = {id: 1, meals: [testMeal], total: 10}
@@ -13,6 +14,32 @@ async function testFetch() {
 }
 
 testFetch()
+
+
+
+
+const user = new User(1, "Bob", 30)
+console.log('user créé avec succés : ', user)
+
+try {
+    user.orderMeal({id: 1, name: "Burger", calories: 720, price: 10})
+
+    console.log("Commande passée avec succès : ", user.orders)
+    console.log("Solde restant : ", user.wallet)
+    }catch (error) {
+        console.error("ERROR :", error)
+}
+
+
+try {
+    user.orderMeal({id: 2, name: "Pizza", calories: 850, price: 215})
+}catch (error) {
+    if (error instanceof TropPauvreErreur) {
+        console.error("Fonds insuffisants pour la commande : ", error.message)
+        console.error(`Solde actuel : ${error.solde}€, Montant de la commande : ${error.montantCommande}€`)
+    }
+}
+
 
 let allMeals: Meal[] = []
 
