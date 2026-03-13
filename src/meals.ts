@@ -10,3 +10,22 @@ export type Order = {
   meals: Meal[]
   total: number
 }
+
+
+
+export async function fetchMeals(): Promise<Meal[]> {
+  try {
+    const response = await fetch("https://keligmartin.github.io/api/meals.json")
+
+    if (!response.ok) {
+      throw new Error('ERROR HTTP : ${response.status}')
+    }
+
+    const data: Meal[] = await response.json()
+    return data
+
+  } catch (error) {
+    console.error("ERROR lors du chargement des repas")
+    return []
+  }
+}
